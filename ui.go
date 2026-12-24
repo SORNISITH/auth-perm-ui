@@ -74,20 +74,23 @@ func (m *Module) Mount(router gin.IRouter, host Host) error {
 	if !(c.Scale >= 0.5 && c.Scale <= 3) {
 		return errors.New("auth-perm-ui: Scale must be 0.5 to 3")
 	}
-	router.GET(c.Prefix, m.Page(host))
+	router.GET(c.Prefix, page(c, basePath(router)))
 	router.GET(c.Prefix+"/:file", serveFile)
 	return nil
 }
 
 // Page [Public]: returns the page handler without mounting it.
-func (m *Module) Page(host Host) gin.HandlerFunc {
-	c := m.settings(host)
+func (m *Module) Page(host Host) gin.HandlerFunc { return page(m.settings(host), "") }
+
+// page [Private]: returns the page handler for a router with this base address.
+func page(c Config, base string) gin.HandlerFunc {
 	return func(g *gin.Context) {
 		var page bytes.Buffer
 		if err := pageTemplate.Execute(&page, struct {
 			Config
-			CSS template.CSS
-		}{c, template.CSS(c.CSS)}); err != nil {
+			CSS  template.CSS
+			Base string
+		}{c, template.CSS(c.CSS), base + c.Prefix}); err != nil {
 			_ = g.AbortWithError(http.StatusInternalServerError, err)
 			return
 		}
@@ -132,4 +135,12 @@ func serveFile(c *gin.Context) {
 	default:
 		c.Status(http.StatusNotFound)
 	}
+}
+
+// basePath [Private]: returns the address of a router group, "" for the main router.
+func basePath(router gin.IRouter) string {
+	if group, ok := router.(interface{ BasePath() string }); ok {
+		return strings.TrimRight(group.BasePath(), "/")
+	}
+	return ""
 }
