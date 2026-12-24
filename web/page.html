@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en" data-theme="{{.Theme}}">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}}</title>
+<link rel="stylesheet" href="{{.Prefix}}/page.css">
+{{if .CSS}}<style>{{.CSS}}</style>{{end}}
+<body>
+<perm-manager api="{{.API}}" login="{{.LoginURL}}" refresh="{{.RefreshURL}}" theme="{{.Theme}}"></perm-manager>
+<script type="module" src="{{.Prefix}}/perm-manager.js"></script>
+</body>
+</html>

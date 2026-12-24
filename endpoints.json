@@ -1,0 +1,4 @@
+[
+  {"method": "GET", "path": "/admin/roles", "label": "Users & roles page", "description": "Full page (admin, root).", "expect_status": 200, "expect_body": "perm-manager"},
+  {"method": "GET", "path": "/admin/roles/perm-manager.js", "label": "Embeddable component", "description": "<perm-manager> web component.", "expect_status": 200, "expect_body": "customElements"}
+]
