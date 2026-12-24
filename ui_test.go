@@ -18,7 +18,7 @@ func TestPage(t *testing.T) {
 	if err := New(Config{}).Mount(mounted, host); err != nil {
 		t.Fatal(err)
 	}
-	if err := New(Config{Prefix: "/staff/", Title: "<b>Staff", Theme: "dark", CSS: "perm-manager{--pm-primary:#0a7}"}).Mount(custom, host); err != nil {
+	if err := New(Config{Prefix: "/staff/", Title: "<b>Staff", Theme: "dark", Scale: 1.25, CSS: "perm-manager{--pm-primary:#0a7}"}).Mount(custom, host); err != nil {
 		t.Fatal(err)
 	}
 	for _, c := range []struct {
@@ -27,11 +27,11 @@ func TestPage(t *testing.T) {
 		code   int
 		texts  []string
 	}{
-		{alone, "/admin/roles", 200, []string{`api="/api/perm"`, `theme="auto"`, `src="/admin/roles/perm-manager.js"`, "Users &amp; roles"}},
+		{alone, "/admin/roles", 200, []string{`api="/api/perm"`, `theme="auto"`, `--scale:1.5"`, `src="/admin/roles/perm-manager.js"`, "Users &amp; roles"}},
 		{alone, "/admin/roles/perm-manager.js", 200, []string{"customElements"}},
 		{alone, "/admin/roles/page.html", 404, nil},
 		{mounted, "/p/ui", 200, []string{`api="/p"`, `login="/in"`, `refresh="/again"`, `src="/p/ui/perm-manager.js"`}},
-		{custom, "/staff", 200, []string{"&lt;b&gt;Staff", `api="/p"`, `data-theme="dark"`, "--pm-primary:#0a7", `href="/staff/page.css"`}},
+		{custom, "/staff", 200, []string{"&lt;b&gt;Staff", `api="/p"`, `data-theme="dark"`, `--scale:1.25"`, "--pm-primary:#0a7", `href="/staff/page.css"`}},
 		{custom, "/staff/page.css", 200, []string{"data-theme=dark"}},
 	} {
 		w := httptest.NewRecorder()
@@ -45,7 +45,7 @@ func TestPage(t *testing.T) {
 			}
 		}
 	}
-	if New(Config{}).Init() == nil || New(Config{Router: gin.New(), Theme: "pink"}).Init() == nil {
+	if New(Config{}).Init() == nil || New(Config{Router: gin.New(), Theme: "pink"}).Init() == nil || New(Config{Router: gin.New(), Scale: 9}).Init() == nil {
 		t.Error("a wrong Config gives no error")
 	}
 }

@@ -32,6 +32,7 @@ err := authperm.New(authperm.Config{Router: router, Auth: auth, DB: db, UI: ui})
 | `RefreshURL` | `string` | none; in `auth-perm`: its refresh route |
 | `Title` | `string` | `"Users & roles"` (browser tab) |
 | `Theme` | `string` | `"auto"`, `"light"`, `"dark"` |
+| `Scale` | `float64` | `1.5`; `1` = normal size, `0.5` to `3`; screens under 1000px always `1` |
 | `CSS` | `string` | none; added to the page |
 
 ## Custom

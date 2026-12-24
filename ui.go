@@ -40,6 +40,8 @@ type Config struct {
 	Title string
 	// Theme: "auto" (default) | "light" | "dark"
 	Theme string
+	// Scale: 1.5 (default) -> size of everything, 0.5 to 3; small screens keep 1
+	Scale float64
 	// CSS: "perm-manager{--pm-primary:#0a7}" -> added to the page
 	CSS string
 }
@@ -68,6 +70,9 @@ func (m *Module) Mount(router gin.IRouter, host Host) error {
 	c := m.settings(host)
 	if c.Theme != "auto" && c.Theme != "light" && c.Theme != "dark" {
 		return fmt.Errorf("auth-perm-ui: unknown Theme %q", c.Theme)
+	}
+	if !(c.Scale >= 0.5 && c.Scale <= 3) {
+		return errors.New("auth-perm-ui: Scale must be 0.5 to 3")
 	}
 	router.GET(c.Prefix, m.Page(host))
 	router.GET(c.Prefix+"/:file", serveFile)
@@ -110,6 +115,9 @@ func (m *Module) settings(host Host) Config {
 		if *f.field == "" {
 			*f.field = f.fallback
 		}
+	}
+	if c.Scale == 0 {
+		c.Scale = 1.5
 	}
 	c.Prefix = strings.TrimRight(c.Prefix, "/")
 	return c

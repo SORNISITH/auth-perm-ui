@@ -7,3 +7,4 @@ html[data-theme=light] { color-scheme: light; }
 html[data-theme=light] body { background: #fff; }
 html[data-theme=dark] { color-scheme: dark; }
 html[data-theme=dark] body { background: #0d1117; }
+@media (min-width: 1000px) { perm-manager { zoom: var(--scale, 1); } }
