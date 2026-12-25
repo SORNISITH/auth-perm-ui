@@ -1,10 +1,7 @@
-html { color-scheme: light dark; }
-body { margin: 0; background: #fff; }
-@media (prefers-color-scheme: dark) { body { background: #0d1117; } }
+html { color-scheme: var(--nz-scheme,light dark); }
+html[data-theme=light] { color-scheme: light; }
+html[data-theme=dark] { color-scheme: dark; }
+body { margin: 0; background: var(--nz-panel,light-dark(#fff,#1c2025)); }
 perm-manager { display: block; max-width: 1012px; margin: 0 auto; padding: 32px 24px; }
 @media (max-width: 720px) { perm-manager { padding: 16px; } }
-html[data-theme=light] { color-scheme: light; }
-html[data-theme=light] body { background: #fff; }
-html[data-theme=dark] { color-scheme: dark; }
-html[data-theme=dark] body { background: #0d1117; }
 @media (min-width: 1000px) { perm-manager { zoom: var(--scale, 1); } }
