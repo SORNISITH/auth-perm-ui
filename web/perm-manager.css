@@ -17,8 +17,8 @@ button, input, select { font: inherit; color: inherit; }
 .head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
 .head h1 { margin: 0; font-size: 20px; font-weight: 600; flex: 1; }
 .whoami { display: flex; align-items: center; gap: 8px; color: var(--pm-muted); font-size: 12px; }
-.tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--pm-border); margin-bottom: 16px; overflow-x: auto; }
-.tab { display: inline-flex; align-items: center; gap: 8px; padding: 8px 8px 10px; border: 0; background: none; cursor: pointer; color: var(--pm-text); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+.tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--pm-border); margin-bottom: 16px; overflow: auto hidden; }
+.tab { display: inline-flex; align-items: center; gap: 8px; padding: 8px 8px 10px; border: 0; background: none; cursor: pointer; color: var(--pm-text); border-bottom: 2px solid transparent; white-space: nowrap; }
 .tab .ic { color: var(--pm-muted); }
 .tab:hover { border-bottom-color: var(--pm-border); }
 .tab[aria-selected="true"] { font-weight: 600; border-bottom-color: var(--pm-accent); }
