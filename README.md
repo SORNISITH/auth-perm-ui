@@ -14,7 +14,7 @@ err := authpermui.New(authpermui.Config{
 }).Init()
 ```
 
-With `auth-perm` `v0.2.0` or newer:
+With `auth-perm`:
 
 ```go
 ui := authpermui.New(authpermui.Config{Prefix: "/admin/roles", Theme: "dark"})
