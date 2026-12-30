@@ -1,5 +1,7 @@
 # auth-perm-ui: Users and roles page for Go
 
+**[Example](https://sornisith.github.io/example/auth-perm-ui)**
+
 A ready page to manage users, roles and permissions. It talks to the API of `auth-perm`, or to any module with the same routes. Use it alone in a Gin app or give it to `auth-perm`.
 
 ![auth-perm-ui](screenshot.png)
